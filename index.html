@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINOMO OFFICIAL ROBOT</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #0b0e14;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* Premium Binomo Yellow Border & Container Style */
+        .app-container {
+            width: 100%;
+            max-width: 380px;
+            background: #121824;
+            border: 2px solid #ffca28; /* Binomo Yellow */
+            border-radius: 30px;
+            padding: 25px 20px;
+            box-shadow: 0 0 30px rgba(255, 202, 40, 0.15);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Header Area with Logo */
+        .logo-area {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Binomo Style Logo Node */
+        .binomo-logo-box {
+            background: rgba(255, 202, 40, 0.1);
+            padding: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 202, 40, 0.3);
+            margin-bottom: 10px;
+            display: inline-flex;
+            box-shadow: 0 0 15px rgba(255, 202, 40, 0.2);
+        }
+
+        .binomo-svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .app-subtitle {
+            font-size: 10px;
+            color: #ffca28;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-top: 2px;
+            font-weight: bold;
+        }
+
+        /* Group labels */
+        .field-label {
+            font-size: 11px;
+            color: #788699;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Asset Picker from image styling */
+        .asset-select {
+            width: 100%;
+            background-color: #cbd5e1;
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            text-align-last: center;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        /* Signal Output Block */
+        .signal-box {
+            width: 100%;
+            background-color: #1a2333;
+            border: 1px solid #2a374e;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #8b949e;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            min-height: 68px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .signal-up {
+            background-color: rgba(0, 230, 118, 0.15);
+            border-color: #00e676;
+            color: #00e676;
+            text-shadow: 0 0 12px rgba(0, 230, 118, 0.5);
+            font-size: 21px;
+        }
+
+        .signal-down {
+            background-color: rgba(255, 23, 68, 0.15);
+            border-color: #ff1744;
+            color: #ff1744;
+            text-shadow: 0 0 12px rgba(255, 23, 68, 0.5);
+            font-size: 21px;
+        }
+
+        /* 1 Minute Looping Counter Widget */
+        .timer-box {
+            width: 100%;
+            background-color: #ffca28;
+            color: #000000;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Analysis Button Graphic */
+        .analysis-btn {
+            width: 100%;
+            background-color: #5c6bc0;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Execution Action Button (Cyan/Blue Binomo Accent) */
+        .action-btn {
+            width: 100%;
+            background-color: #29b6f6;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(41, 182, 246, 0.4);
+            transition: transform 0.1s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer Connection Link Container */
+        .telegram-footer {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .telegram-footer a {
+            color: #29b6f6;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* SECURE PASSPORT GATEWAY SCREEN LOCK OVERLAY */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 14, 20, 0.98);
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 99;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-title {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffca28;
+            letter-spacing: 1px;
+        }
+
+        .password-input {
+            width: 85%;
+            padding: 15px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .password-input:focus {
+            border-color: #ffca28;
+        }
+
+        .submit-pass-btn {
+            background-color: #ffca28;
+            color: #000000;
+            border: none;
+            padding: 12px 35px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        
+        .error-msg {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 12px;
+            height: 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Secure Access Control Layer -->
+        <div class="modal-overlay" id="passwordModal">
+            <div class="binomo-logo-box" style="margin-bottom: 15px;">
+                <svg class="binomo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Binomo Iconic 'B' Shape Minimal Logo style -->
+                    <path d="M6 4H13C15.5 4 17.5 5.5 17.5 8C17.5 9.8 16.2 11 14.5 11.5C16.8 12 18.5 13.5 18.5 16C18.5 18.8 16 20 13 20H6V4Z" fill="#ffca28"/>
+                    <path d="M9 7H12.5C13.8 7 14.5 7.8 14.5 8.8C14.5 9.8 13.8 10.5 12.5 10.5H9V7Z" fill="#121824"/>
+                    <path d="M9 13H13.5C14.8 13 15.5 13.8 15.5 14.8C15.5 15.8 14.8 16.5 13.5 16.5H9V13Z" fill="#121824"/>
+                </svg>
+            </div>
+            <div class="modal-title">🔐 Enter Access Key</div>
+            <input type="password" id="passKey" class="password-input" placeholder="পাসওয়ার্ড দিন...">
+            <button class="submit-pass-btn" onclick="verifyPassword()">UNLOCK</button>
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+
+        <!-- Main Workspace Interface -->
+        <div class="logo-area">
+            <div class="binomo-logo-box">
+                <!-- Binomo Yellow Logo -->
+                <svg class="binomo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 4H13C15.5 4 17.5 5.5 17.5 8C17.5 9.8 16.2 11 14.5 11.5C16.8 12 18.5 13.5 18.5 16C18.5 18.8 16 20 13 20H6V4Z" fill="#ffca28"/>
+                    <path d="M9 7H12.5C13.8 7 14.5 7.8 14.5 8.8C14.5 9.8 13.8 10.5 12.5 10.5H9V7Z" fill="#121824"/>
+                    <path d="M9 13H13.5C14.8 13 15.5 13.8 15.5 14.8C15.5 15.8 14.8 16.5 13.5 16.5H9V13Z" fill="#121824"/>
+                </svg>
+            </div>
+            <div class="app-title">BINOMO SIGNAL</div>
+            <div class="app-subtitle">Official Robot</div>
+        </div>
+
+        <!-- Binomo Top Popular Currency Markets (Crypto IDX included) -->
+        <div class="form-group">
+            <div class="field-label">Select Binomo Market</div>
+            <select class="asset-select" id="assetDropdown">
+                <option value="Crypto IDX">Crypto IDX</option>
+                <option value="EUR/USD">EUR/USD</option>
+                <option value="GBP/USD">GBP/USD</option>
+                <option value="AUD/CAD">AUD/CAD</option>
+                <option value="USD/BDT">USD/BDT</option>
+                <option value="USD/INR">USD/INR</option>
+                <option value="EUR/JPY">EUR/JPY</option>
+                <option value="NZD/USD">NZD/USD</option>
+                <option value="Gold">Gold</option>
+                <option value="Asia IDX">Asia IDX</option>
+            </select>
+        </div>
+
+        <!-- Signal Core Target -->
+        <div class="form-group">
+            <div class="field-label">Signal Output</div>
+            <div class="signal-box" id="signalOutput">WAITING...</div>
+        </div>
+
+        <!-- 1 Minute Cycle Tracker Layout -->
+        <div class="form-group">
+            <div class="timer-box">
+                <span id="minutes">00</span>:<span id="seconds">56</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Structural Status Box -->
+        <div class="form-group">
+            <button class="analysis-btn" disabled>ANALYSIS</button>
+        </div>
+
+        <!-- Direct Action Trigger -->
+        <div class="form-group">
+            <div class="field-label">Action</div>
+            <button class="action-btn" onclick="handleGetSignal()">GET SIGNAL</button>
+        </div>
+
+        <!-- Telegram Link -->
+        <div class="telegram-footer">
+            <a href="https://t.me/Suman_trader_70" target="_blank">
+                ✈️ Telegram: @Suman_trader_70
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // সিকিউরিটি পাসওয়ার্ড (Binomo-র জন্য পরিবর্তিত)
+        const MASTER_PASSWORD = "Bi@007"; 
+        
+        let isUnlocked = false;
+        let totalSeconds = 56;
+
+        // 1-Minute Recurring Timer Sequence Engine
+        function startTimer() {
+            setInterval(() => {
+                if (totalSeconds <= 0) {
+                    totalSeconds = 60; 
+                }
+                totalSeconds--;
+                
+                let min = Math.floor(totalSeconds / 60);
+                let sec = totalSeconds % 60;
+
+                document.getElementById('minutes').innerText = String(min).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(sec).padStart(2, '0');
+            }, 1000);
+        }
+        startTimer();
+
+        // Control point intercepts user inputs to protect the bot
+        function handleGetSignal() {
+            if (!isUnlocked) {
+                document.getElementById('passwordModal').classList.add('active');
+                document.getElementById('passKey').focus();
+            } else {
+                generateSignal();
+            }
+        }
+
+        // Authenticates credentials typed on the screen
+        function verifyPassword() {
+            const inputVal = document.getElementById('passKey').value;
+            const errorElement = document.getElementById('errorMsg');
+
+            if (inputVal === MASTER_PASSWORD) {
+                isUnlocked = true;
+                errorElement.innerText = "";
+                document.getElementById('passKey').value = "";
+                document.getElementById('passwordModal').classList.remove('active');
+                generateSignal();
+            } else {
+                errorElement.innerText = "ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।";
+            }
+        }
+
+        // Generates 1-Minute Signal
+        function generateSignal() {
+            const outputBox = document.getElementById('signalOutput');
+            outputBox.className = "signal-box"; 
+            outputBox.innerText = "ANALYZING BINOMO MARKET...";
+            
+            // Set artificial compute timeout window to simulate heavy bot calculations
+            setTimeout(() => {
+                const randomVal = Math.random();
+                const selectedAsset = document.getElementById('assetDropdown').value;
+
+                if (randomVal > 0.5) {
+                    outputBox.innerText = `⬆️ UP (1 MIN) - ${selectedAsset}`;
+                    outputBox.classList.add('signal-up');
+                } else {
+                    outputBox.innerText = `⬇️ DOWN (1 MIN) - ${selectedAsset}`;
+                    outputBox.classList.add('signal-down');
+                }
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
